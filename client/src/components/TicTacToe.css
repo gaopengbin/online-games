@@ -1,0 +1,83 @@
+.tictactoe {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 100px);
+  grid-template-rows: repeat(3, 100px);
+  gap: 8px;
+  background: #333;
+  padding: 8px;
+  border-radius: 12px;
+}
+
+.cell {
+  width: 100px;
+  height: 100px;
+  background: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: default;
+  transition: all 0.2s ease;
+}
+
+.cell-clickable {
+  cursor: pointer;
+}
+
+.cell-clickable:hover {
+  background: #f0f0f0;
+  transform: scale(1.02);
+}
+
+.cell:disabled {
+  cursor: not-allowed;
+}
+
+.cell-value {
+  animation: pop 0.2s ease;
+}
+
+@keyframes pop {
+  0% { transform: scale(0); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+.cell-x .cell-value {
+  color: #e74c3c;
+}
+
+.cell-o .cell-value {
+  color: #3498db;
+}
+
+.your-symbol {
+  margin-top: 20px;
+  padding: 8px 16px;
+  background: #f0f0f0;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #666;
+}
+
+/* 响应式设计 */
+@media (max-width: 480px) {
+  .board {
+    grid-template-columns: repeat(3, 80px);
+    grid-template-rows: repeat(3, 80px);
+  }
+
+  .cell {
+    width: 80px;
+    height: 80px;
+    font-size: 2.5rem;
+  }
+}
